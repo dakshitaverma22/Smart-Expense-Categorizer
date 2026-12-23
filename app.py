@@ -192,8 +192,6 @@ elif menu == "AI Saving Suggestions":
             except Exception as e:
                 st.error(f"Error: {e}")
 
-st.sidebar.markdown("---")
-st.sidebar.caption("Smart Expense Categorizer | AI Project")
 
 
 elif menu == "Monthly Budget":
