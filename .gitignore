@@ -1,0 +1,5 @@
+__pycache__/
+.env
+smart_expenses.csv
+*.xlsx
+.ipynb_checkpoints/
