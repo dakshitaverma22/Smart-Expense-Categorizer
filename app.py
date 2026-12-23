@@ -195,7 +195,42 @@ elif menu == "AI Saving Suggestions":
 st.sidebar.markdown("---")
 st.sidebar.caption("Smart Expense Categorizer | AI Project")
 
+
 elif menu == "Monthly Budget":
+
+    st.subheader("Monthly Budget Tracker")
+
+    budget = st.number_input(
+        "Set Monthly Budget (₹)",
+        min_value=0,
+        value=10000
+    )
+
+    if len(df) > 0:
+
+        amounts = pd.to_numeric(
+            df["Expense"].str.extract(
+                r'(\d+(?:\.\d+)?)'
+            )[0],
+            errors="coerce"
+        ).fillna(0)
+
+        total = amounts.sum()
+        remaining = budget - total
+
+        st.metric("Total Spending", f"₹{total:,.2f}")
+        st.metric("Remaining Budget", f"₹{remaining:,.2f}")
+
+        if budget > 0:
+            st.progress(min(total / budget, 1.0))
+
+        if remaining < 0:
+            st.warning("Budget exceeded!")
+        else:
+            st.success("You are within budget!")
+
+    else:
+        st.info("Add expenses first.")
 
     st.subheader("📅 Monthly Budget Tracker")
 
